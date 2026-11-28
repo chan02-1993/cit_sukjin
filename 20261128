@@ -1,0 +1,61 @@
+// ConsoleApplication3.cpp : 이 파일에는 'main' 함수가 포함됩니다. 거기서 프로그램 실행이 시작되고 종료됩니다.
+//
+
+#include <iostream>
+#include<algorithm>
+#include<string>
+#include<vector>
+using namespace std;
+
+int main()
+{
+    vector<int> arr(10);
+    for (int x = 0; x < 10; x++)
+    {
+        int t;
+        cin >> t;
+
+        //cout <<"    " << t % 42 << "\n";
+        arr[x] = t % 42;
+
+    }
+
+    sort(arr.begin(), arr.end());
+
+    for (int x = 0; x < 10; x++)
+    {
+		cout << arr[x] << "\n";
+    }
+
+    int ans = 1;
+
+    for (int x = 0; x < 9; x++)
+    {
+        if (arr[x+1] != arr[x])
+        {
+            ans++;
+        }
+    }
+
+    cout << ans;
+
+}
+
+/*
+39
+40
+41
+42
+43
+44
+82
+83
+84
+85
+
+1. 각 등장숫자를 이전에 등장한적이 있는지 확인하며 없을때만 +1
+2. 정렬을 한 뒤 왼쪽숫자부터 보는데, 보는 숫자가 이전숫자와 같으면 넘어가고 다르면 +1
+3. set에다가 숫자를 전부 넣으면 그 길이가 정답.
+4. 42개의 숫자중에 등장한 숫자를 체크하는 배열을 만들어서, 등장하면 
+   true로 바꾸고 마지막에 true인 숫자의 개수를 세면 정답.
+*/
